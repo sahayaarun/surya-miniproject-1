@@ -16,9 +16,7 @@ function App() {
         <Route path="/register" element={<Register/>}/>
 
         {/* Protected Routes */}
-        <Route
-          path="/dashboard"
-          element={
+        <Route path="/dashboard"element={
             <ProtectedRoute>
               <Dashboard/>
         
@@ -26,9 +24,7 @@ function App() {
           }
         />
 
-        <Route
-          path="/manager"
-          element={
+        <Route path="/manager"element={
             <ProtectedRoute>
               <Employee/>
               
@@ -36,9 +32,7 @@ function App() {
           }
         />
 
-        <Route
-          path="/employee"
-          element={
+        <Route path="/employee"element={
             <ProtectedRoute>
               <Manager/>
               

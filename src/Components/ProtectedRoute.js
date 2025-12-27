@@ -1,15 +1,10 @@
-import { Navigate } from "react-router-dom";
+import React from 'react'
+import { useSelector } from 'react-redux'
+import { Navigate } from 'react-router-dom'
 
-export default function ProtectedRoute({ children }) {
-  const user = localStorage.getItem("role"); // login data check
-
-  if (!user) {
-    return <Navigate to="/login" replace />;
-  }
-
-
-    
-  
-
-  return children;
+function ProtectedRoutes({ children }) {
+  const user = useSelector(loggedUser => loggedUser.user);
+  return user ? children : <Navigate to="/login" />
 }
+
+export default ProtectedRoutes
